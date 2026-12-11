@@ -1,0 +1,98 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:mofumofu_diary/models/post.dart';
+
+/// 動作確認用のダミー投稿リストを作成する関数
+///
+/// バックエンドをつなぐ前は、このリストを画面に表示します。
+List<Post> createDummyPosts() {
+  return [
+    Post(
+      id: 'post_1',
+      animalType: AnimalType.cat,
+      authorName: 'みけねこ日和',
+      caption: '日向ぼっこしながらウトウトしているところ。おなかのもふもふが最高に癒やされます。',
+      backgroundColor: const Color(0xFFFFE4D6),
+      accentColor: const Color(0xFFFFC5A8),
+      icon: Icons.pets,
+      petCount: 128,
+      pettedReaction: 'ゴロゴロ…気持ちいいにゃ〜',
+    ),
+    Post(
+      id: 'post_2',
+      animalType: AnimalType.dog,
+      authorName: 'しばいぬ散歩部',
+      caption: 'お気に入りのぬいぐるみをくわえてご機嫌な柴犬。しっぽがずっと揺れています。',
+      backgroundColor: const Color(0xFFFFF1C9),
+      accentColor: const Color(0xFFFFDC8A),
+      icon: Icons.pets,
+      petCount: 245,
+      pettedReaction: 'しっぽブンブン！うれしいワン！',
+    ),
+    Post(
+      id: 'post_3',
+      animalType: AnimalType.rabbit,
+      authorName: 'うさみみカフェ',
+      caption: 'ふわふわの毛玉みたいになったうさぎさん。牧草をもぐもぐ食べる音がたまりません。',
+      backgroundColor: const Color(0xFFF3E5F5),
+      accentColor: const Color(0xFFE1BEE7),
+      icon: Icons.cruelty_free,
+      petCount: 94,
+      pettedReaction: 'うっとり…ぺたんこになっちゃった',
+    ),
+    Post(
+      id: 'post_4',
+      animalType: AnimalType.other,
+      authorName: 'ハムスター観察日記',
+      caption: 'ほっぺたにひまわりの種をたっぷり詰めたジャンガリアンハムスター。まるまるです！',
+      backgroundColor: const Color(0xFFE0F2F1),
+      accentColor: const Color(0xFFB2DFDB),
+      icon: Icons.emoji_nature,
+      petCount: 162,
+      pettedReaction: 'ぷくぷく…気持ちよさそう！',
+    ),
+    Post(
+      id: 'post_5',
+      animalType: AnimalType.cat,
+      authorName: 'しろねこ暮らし',
+      caption: '毛布の上で香箱座り。眠そうな目がとてもかわいいです。',
+      backgroundColor: const Color(0xFFE3F2FD),
+      accentColor: const Color(0xFFBBDEFB),
+      icon: Icons.pets,
+      petCount: 310,
+      pettedReaction: '目を細めてうっとりしているにゃ…',
+    ),
+    Post(
+      id: 'post_6',
+      animalType: AnimalType.dog,
+      authorName: 'ぽめらにあん大好き',
+      caption: 'トリミング帰りでいつも以上にまんまるもふもふになりました！',
+      backgroundColor: const Color(0xFFFCE4EC),
+      accentColor: const Color(0xFFF8BBD0),
+      icon: Icons.pets,
+      petCount: 187,
+      pettedReaction: 'もっとなでて〜！とニコニコ笑顔',
+    ),
+    Post(
+      id: 'post_7',
+      animalType: AnimalType.rabbit,
+      authorName: 'もふうさ日記',
+      caption: 'なでなで待ちのポーズ。耳がぴょこんと立っています。',
+      backgroundColor: const Color(0xFFE8F5E9),
+      accentColor: const Color(0xFFC8E6C9),
+      icon: Icons.cruelty_free,
+      petCount: 73,
+      pettedReaction: 'お耳をなでられてご満悦♪',
+    ),
+    Post(
+      id: 'post_8',
+      animalType: AnimalType.other,
+      authorName: 'アルパカ牧場だより',
+      caption: 'もこもこの冬毛になったアルパカさん。やさしい目で見つめてきます。',
+      backgroundColor: const Color(0xFFFFF3E0),
+      accentColor: const Color(0xFFFFE0B2),
+      icon: Icons.cloud,
+      petCount: 204,
+      pettedReaction: 'もこもこで手までぽかぽか！',
+    ),
+  ];
+}
