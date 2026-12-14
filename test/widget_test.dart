@@ -1,52 +1,49 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:mofumofu_diary/main.dart';
 
+/// 起動時のタイトル画面（SplashScreen）が自動でホーム画面へ切り替わるまで進めるヘルパー
+Future<void> _passSplashScreen(WidgetTester tester) async {
+  await tester.pump(const Duration(seconds: 2));
+  await tester.pumpAndSettle();
+}
+
 void main() {
-  testWidgets('ホーム画面の表示・フィルター・なでなで/保存・タブ切り替えが動作する', (
+  testWidgets('起動時にタイトル画面が表示され、自動でホーム画面へ切り替わる', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MofumofuDiaryApp());
 
-    // 初期表示：ホーム画面のタイトルと最初の投稿（通常写真）が表示されている
+    // 起動直後はタイトルとコンセプト文が表示されている
     expect(find.text('もふもふ日記'), findsOneWidget);
-    expect(find.text('みけねこ日和'), findsOneWidget);
-    expect(find.text('猫のもふもふ写真（ダミー）'), findsOneWidget);
+    expect(find.text('一日一匹、ちいさな幸せ。'), findsOneWidget);
 
-    // 「なでなで」ボタン（肉球マーク）を押すとカウントが増え、なでなでされた写真に切り替わる
-    expect(find.text('128'), findsOneWidget);
-    await tester.tap(find.byTooltip('なでなで'));
-    await tester.pumpAndSettle();
-    expect(find.text('129'), findsOneWidget);
-    expect(find.text('なでなでされた写真（ダミー）'), findsOneWidget);
-    expect(find.text('ゴロゴロ…気持ちいいにゃ〜'), findsOneWidget);
+    // 約2秒待つと自動でホーム画面へ切り替わる
+    await _passSplashScreen(tester);
+    expect(find.text('今日のもふもふに会いに行こう'), findsOneWidget);
+  });
 
-    // もう一度「なでなで」ボタンを押すと元の写真に戻る
-    await tester.tap(find.byTooltip('なでなで'));
-    await tester.pumpAndSettle();
-    expect(find.text('128'), findsOneWidget);
-    expect(find.text('猫のもふもふ写真（ダミー）'), findsOneWidget);
+  testWidgets('下部ナビゲーションでホーム・生成・カレンダーの3画面を切り替えられる', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MofumofuDiaryApp());
+    await _passSplashScreen(tester);
 
-    // 「保存」ボタンを押すと「保存済み」に切り替わる
-    expect(find.text('保存'), findsOneWidget);
-    await tester.tap(find.byTooltip('保存'));
+    // 初期表示はホーム画面（未生成のため生成ボタンが表示されている）
+    expect(find.text('今日のもふもふを生成する'), findsOneWidget);
+
+    // ホームの「今日のもふもふを生成する」ボタンで生成タブへ移動できる
+    await tester.tap(find.text('今日のもふもふを生成する'));
     await tester.pump();
-    expect(find.text('保存済み'), findsOneWidget);
-    expect(find.byIcon(Icons.bookmark), findsOneWidget);
+    expect(find.text('もふもふ生成'), findsOneWidget);
 
-    // フィルターボタン「犬」を押すと犬の投稿に切り替わる
-    await tester.tap(find.text('犬'));
+    // 下部ナビゲーションで「カレンダー」タブへ移動できる
+    await tester.tap(find.text('カレンダー'));
     await tester.pump();
-    expect(find.text('しばいぬ散歩部'), findsOneWidget);
+    expect(find.text('日めくりカレンダー'), findsOneWidget);
 
-    // 下部ナビゲーションで「マップ」タブに切り替えると「準備中」が表示される
-    await tester.tap(find.text('マップ'));
+    // 「ホーム」タブへ戻れる
+    await tester.tap(find.text('ホーム'));
     await tester.pump();
-    expect(find.text('準備中'), findsOneWidget);
-
-    // 下部ナビゲーションで「投稿」タブに切り替えても「準備中」が表示される
-    await tester.tap(find.text('投稿'));
-    await tester.pump();
-    expect(find.text('準備中'), findsOneWidget);
+    expect(find.text('今日のもふもふに会いに行こう'), findsOneWidget);
   });
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mofumofu_diary/screens/main_navigation_screen.dart';
+import 'package:mofumofu_diary/screens/splash_screen.dart';
+import 'package:mofumofu_diary/theme/app_theme.dart';
 
 void main() {
   runApp(const MofumofuDiaryApp());
@@ -16,16 +17,12 @@ class MofumofuDiaryApp extends StatelessWidget {
       title: 'もふもふ日記',
       // 右上の「DEBUG」帯を消して見やすくする
       debugShowCheckedModeBanner: false,
-      // Linuxデスクトップでもマウスドラッグで縦スワイプできるようにする設定
+      // Linuxデスクトップでもマウスドラッグでスワイプできるようにする設定
       scrollBehavior: const _DesktopFriendlyScrollBehavior(),
-      theme: ThemeData(
-        // 癒やし系の温かみのある配色テーマ
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFFFB59D),
-        ),
-        useMaterial3: true,
-      ),
-      home: const MainNavigationScreen(),
+      // アイボリー・ベージュ・淡いブラウンを基調とした温かみのあるテーマ
+      theme: AppTheme.lightTheme,
+      // 起動時はまずタイトル画面（SplashScreen）を表示する
+      home: const SplashScreen(),
     );
   }
 }
